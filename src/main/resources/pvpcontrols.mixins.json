@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "dev.pvpcontrols.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "KeyboardMixin",
+    "MouseMixin",
+    "MinecraftMixin",
+    "WindowMixin",
+    "KeyStateMixin",
+    "ControlsScreenMixin",
+    "KeyBindsScreenMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}

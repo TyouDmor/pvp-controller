@@ -1,0 +1,39 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.2'
+}
+
+group = 'dev.pvpcontrols'
+version = '0.1.0+mc26.4'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://maven.terraformersmc.com/releases/' }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:26.4'
+    implementation 'net.fabricmc:fabric-loader:0.20.1'
+    compileOnly 'com.terraformersmc:modmenu:22.0.0-rc.3'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+test { useJUnitPlatform() }
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+
+tasks.register('smokeClient', JavaExec) {
+    dependsOn jar, testClasses
+    javaLauncher = javaToolchains.launcherFor(java.toolchain)
+    classpath = sourceSets.test.output.classesDirs + configurations.testRuntimeClasspath
+    mainClass = 'dev.pvpcontrols.check.ClientBoot'
+    workingDir = layout.buildDirectory.dir('smoke-client').get().asFile
+    args tasks.jar.archiveFile.get().asFile.absolutePath
+    jvmArgs '-Djava.awt.headless=true'
+    doFirst { workingDir.mkdirs() }
+}
+check.dependsOn smokeClient
